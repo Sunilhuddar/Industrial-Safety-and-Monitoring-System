@@ -102,7 +102,7 @@ README.md
 ### Firmware
 
 - [STM32F103C8T6 source code](Firmware/STM32F103C8T6/STM32F103C8T6.ino)
-- ESP32-CAM source code: pending upload.
+- [ESP32-CAM source code](Firmware/ESP32CAM/ESP32CAM.ino)
 
 Project images and demonstration video are pending upload.
 
