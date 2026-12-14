@@ -1,4 +1,4 @@
-# NEXUS-ARM | Industrial Safety and Monitoring System
+# Industrial Safety and Monitoring System
 
 An embedded monitoring and control prototype based on the STM32F103C8T6 and ESP32-CAM. The system combines environmental sensor acquisition, local output control, UART telemetry and a Wi-Fi dashboard with live camera streaming.
 
