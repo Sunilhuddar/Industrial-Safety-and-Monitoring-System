@@ -94,6 +94,8 @@ Firmware/
   STM32F103C8T6/STM32F103C8T6.ino
 Images/
   Image-01.jpeg through Image-06.jpeg
+Documentation/
+  System-Documentation.txt
 README.md
 ```
 
@@ -101,6 +103,10 @@ README.md
 
 - [STM32F103C8T6 source code](Firmware/STM32F103C8T6/STM32F103C8T6.ino)
 - [ESP32-CAM source code](Firmware/ESP32CAM/ESP32CAM.ino)
+
+### Documentation
+
+[Complete pin connections and component working](Documentation/System-Documentation.txt)
 
 ## Project Images
 
