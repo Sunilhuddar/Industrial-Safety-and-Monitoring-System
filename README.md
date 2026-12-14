@@ -86,7 +86,7 @@ The interface includes a main monitoring page, live sensor graphs, runtime event
 
 ## Repository Structure
 
-Planned upload layout:
+Current repository layout:
 
 ```text
 Firmware/
@@ -94,8 +94,6 @@ Firmware/
   STM32F103C8T6/STM32F103C8T6.ino
 Images/
   Image-01.jpeg through Image-07.jpeg
-Documentation/
-  System-Documentation.txt
 README.md
 ```
 
@@ -104,9 +102,25 @@ README.md
 - [STM32F103C8T6 source code](Firmware/STM32F103C8T6/STM32F103C8T6.ino)
 - [ESP32-CAM source code](Firmware/ESP32CAM/ESP32CAM.ino)
 
-### Project Images
+## Project Images
 
-[Image 01](Images/Image-01.jpeg) | [Image 02](Images/Image-02.jpeg) | [Image 03](Images/Image-03.jpeg) | [Image 04](Images/Image-04.jpeg) | [Image 05](Images/Image-05.jpeg) | [Image 06](Images/Image-06.jpeg) | [Image 07](Images/Image-07.jpeg)
+<p align="center">
+<img src="Images/Image-01.jpeg" alt="Project image 1" width="46%">
+<img src="Images/Image-02.jpeg" alt="Project image 2" width="46%">
+</p>
+<p align="center">
+<img src="Images/Image-03.jpeg" alt="Project image 3" width="46%">
+<img src="Images/Image-04.jpeg" alt="Project image 4" width="46%">
+</p>
+<p align="center">
+<img src="Images/Image-05.jpeg" alt="Project image 5" width="46%">
+<img src="Images/Image-06.jpeg" alt="Project image 6" width="46%">
+</p>
+<p align="center">
+<img src="Images/Image-07.jpeg" alt="Project image 7" width="46%">
+</p>
+
+[View all project images](Images/)
 
 Output video: pending upload.
 
