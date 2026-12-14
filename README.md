@@ -99,7 +99,12 @@ Documentation/
 README.md
 ```
 
-Project media and firmware are being organized for upload. The demonstration video will be embedded in this README when a GitHub attachment URL is available.
+### Firmware
+
+- [STM32F103C8T6 source code](Firmware/STM32F103C8T6/STM32F103C8T6.ino)
+- ESP32-CAM source code: pending upload.
+
+Project images and demonstration video are pending upload.
 
 ## Development Environment
 
