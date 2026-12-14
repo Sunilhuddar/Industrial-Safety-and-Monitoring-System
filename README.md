@@ -93,7 +93,7 @@ Firmware/
   ESP32CAM/ESP32CAM.ino
   STM32F103C8T6/STM32F103C8T6.ino
 Images/
-  Image-01.jpeg through Image-07.jpeg
+  Image-01.jpeg through Image-06.jpeg
 README.md
 ```
 
@@ -115,9 +115,6 @@ README.md
 <p align="center">
 <img src="Images/Image-05.jpeg" alt="Project image 5" width="46%">
 <img src="Images/Image-06.jpeg" alt="Project image 6" width="46%">
-</p>
-<p align="center">
-<img src="Images/Image-07.jpeg" alt="Project image 7" width="46%">
 </p>
 
 [View all project images](Images/)
