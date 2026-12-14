@@ -1,0 +1,158 @@
+INDUSTRIAL SAFETY & MONITORING SYSTEM
+Complete Pin Connections and Working of Each Component
+
+PROJECT OVERVIEW
+Main controller: STM32F103C8T6
+Wireless controller and camera: AI-Thinker ESP32-CAM with OV2640
+Communication: UART, 115200 baud, 8 data bits, no parity, 1 stop bit
+Dashboard: ESP32-CAM web server over Wi-Fi
+
+1. STM32 SENSOR CONNECTIONS
+
+DHT11 – Temperature and Humidity
+VCC -> 3.3V
+DATA -> STM32 PA0
+GND -> GND
+Working: DHT11 measures surrounding temperature and relative humidity. It sends digital data to STM32 using its single-wire protocol. STM32 reads the values and sends them to ESP32-CAM through UART for dashboard display.
+
+
+DHT11 and Relay1 working Logic 
+
+Temperature< 29 degree Celsius Relay 1 is OFF
+Temperature> 29 degree Celsius Relay 1 is ON and FAN is ON 
+
+ 
+
+MQ-2 – Gas and Smoke
+VCC -> 5V (check module rating)
+GND -> GND
+AO -> suitable voltage divider -> STM32 PA1 (ADC input)
+DO -> Not used
+Working: The sensing element responds to combustible gases and smoke. Its analog output changes with the sensor response. The voltage divider scales the signal to a safe ADC voltage. STM32 reads PA1 and compares the ADC value with the configured threshold.
+Current firmware threshold:
+- ADC 0–2345: GAS NORMAL
+- ADC 2346–4095: GAS DETECTED
+Important: This is a firmware threshold, not a certified gas concentration limit. MQ-2 does not directly measure CO2. Accurate ppm measurement requires calibration. Never allow PA1 voltage to exceed 3.3V.
+
+Flame Sensor
+VCC -> Module-rated supply
+GND -> GND
+DO -> STM32 PA2
+AO -> Not used
+Working: The sensor detects infrared radiation associated with flame. The module comparator changes its digital output when its threshold is crossed. STM32 reads PA2. Current firmware assumes active LOW: LOW means flame detected. Flame detection activates the fire-alert logic, red LED blinking and buzzer, and the status is sent to ESP32-CAM.
+
+If fire is detected Relay2 is on and pump will start
+
+Surface Moisture Detection Sensor
+VCC -> 3.3V, only if the module supports 3.3V
+GND -> GND
+DO -> STM32 PA7
+AO -> Not used
+Working: The sensing plate responds when moisture contacts its surface. The module comparator compares the signal with its adjustable threshold. STM32 reads the digital state at PA7 and sends the status to the dashboard. Dashboard labels: MOISTURE DETECTED / NORMAL.
+Important: This is threshold-based detection, not a moisture percentage measurement. Confirm output voltage and active logic. Avoid leaving a resistive sensing plate powered continuously because corrosion can occur.
+
+OLED SSD1306 128x64 I2C
+VCC -> 3.3V
+GND -> GND
+SCL -> STM32 PB6
+SDA -> STM32 PB7
+I2C address in firmware: 0x3C
+Working: STM32 sends display data over I2C. OLED displays local sensor readings and system status.
+
+2. STM32 OUTPUT CONNECTIONS
+
+Relay 1 IN1 -> STM32 PA3
+Relay 2 IN2 -> STM32 PA4
+Buzzer signal -> STM32 PA5
+Green LED anode through current-limiting resistor -> STM32 PB0
+Red LED anode through current-limiting resistor -> STM32 PB1
+LED cathodes -> GND (for the stated active-HIGH arrangement)
+
+Relay 1 – Temperature Control
+- Relay 1 turns ON at 29.4 degrees C or above.
+- Relay 1 turns OFF at 28.9 degrees C or below.
+- Between these thresholds, the previous state is maintained.
+- This is hysteresis control, which reduces rapid relay switching.
+
+Relay 2 – Manual and Automatic Control
+- In AUTO mode, Relay 2 follows the flame detection condition.
+- In MANUAL mode, dashboard ON/OFF commands travel through ESP32-CAM and UART.
+- STM32 processes the command and controls Relay 2.
+
+Buzzer and LEDs
+- Flame detected: buzzer ON, green LED OFF, red LED blinking.
+- Normal condition: green LED ON, red LED OFF.
+- Gas-only condition in the current logic: green LED OFF; red LED OFF.
+- Verify actual module polarity and output-driver requirements.
+
+3. UART CONNECTION: STM32 TO ESP32-CAM
+
+STM32 PA9 (USART1 TX) -> ESP32-CAM GPIO13 (UART RX)
+STM32 PA10 (USART1 RX) <- ESP32-CAM GPIO14 (UART TX)
+STM32 GND <-> ESP32-CAM GND
+
+UART settings:
+- Baud rate: 115200
+- Data bits: 8
+- Parity: None
+- Stop bits: 1
+- Format: 8N1
+
+Working:
+- STM32 collects and processes sensor data.
+- STM32 transmits sensor status packets to ESP32-CAM.
+- ESP32-CAM parses the packet and updates the web dashboard.
+- Dashboard relay commands travel back to STM32 over UART.
+
+Example packet:
+T=29.0,H=55.0,MQ=2345,GAS=0,FLAME=0,R1=0,R2=0,MODE=AUTO,BUZZ=0,GREEN=1,RED=0
+
+Note: Add a moisture field to both STM32 packet generation and ESP32-CAM parsing if it is not already present in the current firmware. GPIO13 and GPIO14 are shared with the ESP32-CAM microSD interface. Do not use the microSD interface simultaneously with this UART pin assignment.
+
+4. ESP32-CAM OV2640 CAMERA CONNECTIONS
+
+Working: OV2640 captures image frames. ESP32-CAM handles the camera data and hosts the camera stream. Dashboard is served on port 80; camera stream is served on port 81.
+
+5. COMPLETE STM32 PIN SUMMARY
+
+PA0  - DHT11 DATA
+PA1  - MQ-2 AO through voltage divider (ADC)
+PA2  - Flame sensor DO
+PA3  - Relay 1 IN1
+PA4  - Relay 2 IN2
+PA5  - Buzzer signal
+PA7  - Surface Moisture sensor DO
+PA9  - UART1 TX to ESP32-CAM GPIO13
+PA10 - UART1 RX from ESP32-CAM GPIO14
+PB0  - Green LED
+PB1  - Red LED
+PB6  - OLED SCL
+PB7  - OLED SDA
+
+Total assigned STM32 GPIO pins: 13
+
+6. OVERALL PROJECT WORKING
+
+1. Sensors detect temperature, humidity, combustible gas/smoke, flame and surface moisture.
+2. STM32 reads sensor outputs and applies programmed thresholds and control logic.
+3. STM32 controls relays, buzzer and status LEDs.
+4. STM32 sends sensor data to ESP32-CAM through UART.
+5. ESP32-CAM receives and parses the data.
+6. ESP32-CAM provides the Wi-Fi web dashboard and OV2640 camera stream.
+7. The user monitors sensor readings, camera view, event information and relay status from a browser.
+8. Manual relay commands from the dashboard are sent back to STM32 over UART.
+
+7. IMPORTANT ELECTRICAL AND TESTING NOTES
+
+- Connect STM32 and ESP32-CAM grounds together.
+- Confirm the exact supply voltage required by each sensor module.
+- Keep STM32 input signals within safe voltage limits.
+- Use a voltage divider or level shifter where required.
+- MQ-2 AO must be scaled so PA1 never exceeds 3.3V.
+- Check flame and surface-moisture module DO voltage before connecting to STM32.
+- Use a suitable transistor/driver for a buzzer or load that exceeds GPIO current capability.
+- Use a stable regulated 5V supply for ESP32-CAM.
+- Test relay outputs with safe low-voltage loads before connecting industrial equipment.
+- This is a prototype monitoring system, not certified industrial fire-protection equipment.
+
+
