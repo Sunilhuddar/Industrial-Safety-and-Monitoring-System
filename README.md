@@ -137,3 +137,11 @@ Replace Wi-Fi placeholders and change the default fallback AP password before de
 ## Project Scope
 
 This is an educational engineering prototype. It has not been certified for industrial fire protection or safety-critical deployment.
+
+
+## Project Output Video
+
+
+https://github.com/user-attachments/assets/22aff1dd-0b9e-452b-852a-83b170d1637f
+
+
