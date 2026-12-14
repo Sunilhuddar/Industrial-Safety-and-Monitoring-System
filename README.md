@@ -104,22 +104,29 @@ README.md
 
 ## Project Images
 
+### Main Monitoring Dashboard
+
 <p align="center">
-<img src="Images/Image-01.jpeg" alt="Project image 1" width="46%">
-<img src="Images/Image-02.jpeg" alt="Project image 2" width="46%">
+  <img src="Images/Image-02.jpeg" alt="Main monitoring dashboard with live camera stream and relay controls" width="100%">
 </p>
+
+### Dashboard Features
+
+| Live Sensor Graphs | System Event Log |
+| :---: | :---: |
+| <img src="Images/Image-03.jpeg" alt="Live sensor graphs" width="100%"> | <img src="Images/Image-01.jpeg" alt="System event log" width="100%"> |
+
+| System Settings | System Architecture |
+| :---: | :---: |
+| <img src="Images/Image-05.jpeg" alt="System settings" width="100%"> | <img src="Images/Image-04.jpeg" alt="System architecture information" width="100%"> |
+
+### Hardware Prototype
+
 <p align="center">
-<img src="Images/Image-03.jpeg" alt="Project image 3" width="46%">
-<img src="Images/Image-04.jpeg" alt="Project image 4" width="46%">
-</p>
-<p align="center">
-<img src="Images/Image-05.jpeg" alt="Project image 5" width="46%">
-<img src="Images/Image-06.jpeg" alt="Project image 6" width="46%">
+  <img src="Images/Image-06.jpeg" alt="Industrial monitoring hardware prototype" width="45%">
 </p>
 
 [View all project images](Images/)
-
-Output video: pending upload.
 
 ## Development Environment
 
