@@ -1,5 +1,7 @@
 # Industrial Safety and Monitoring System
 
+## Project Overview
+
 An embedded monitoring and control prototype based on the STM32F103C8T6 and ESP32-CAM. The system combines environmental sensor acquisition, local output control, UART telemetry and a Wi-Fi dashboard with live camera streaming.
 
 ## Key Features
@@ -40,7 +42,11 @@ flowchart LR
 | Two-channel relay module | External load control |
 | Buzzer and status LEDs | Local alerts |
 
-## STM32 Pin Configuration
+## Working Principle
+
+The STM32 reads environmental sensors and controls local outputs. The ESP32-CAM exchanges telemetry and control commands over UART and provides the Wi-Fi interface.
+
+### STM32 Pin Configuration
 
 | Peripheral | Pin |
 |---|---|
@@ -57,7 +63,7 @@ flowchart LR
 
 Connect STM32 PA9 to ESP32-CAM GPIO13, and PA10 to GPIO14. Connect common ground. Verify module logic levels and use a suitable voltage divider for the MQ-2 analog output.
 
-## Communication Protocol
+### Communication Protocol
 
 | Parameter | Value |
 |---|---|
@@ -70,7 +76,7 @@ Connect STM32 PA9 to ESP32-CAM GPIO13, and PA10 to GPIO14. Connect common ground
 
 The telemetry frame contains the start marker, temperature, humidity, MQ-2 ADC value, system flags and checksum. Text commands from the ESP32-CAM select operating mode and control relay 2.
 
-## Control Logic
+### Control Logic
 
 | Function | Implementation |
 |---|---|
@@ -80,52 +86,33 @@ The telemetry frame contains the start marker, temperature, humidity, MQ-2 ADC v
 | Dashboard | HTTP port 80 |
 | Camera stream | HTTP port 81 |
 
-## Dashboard
+### Web Dashboard
 
 The interface includes a main monitoring page, live sensor graphs, runtime event log, network settings and system architecture information.
 
-## Repository Structure
+## Firmware and Documentation
 
-Current repository layout:
+| Resource | Link |
+|---|---|
+| STM32F103C8T6 firmware | [STM32F103C8T6.ino](Firmware/STM32F103C8T6/STM32F103C8T6.ino) |
+| ESP32-CAM firmware | [ESP32CAM.ino](Firmware/ESP32CAM/ESP32CAM.ino) |
+| Pin connections and working | [System documentation](Documentation/System-Documentation.txt) |
+
+## Repository Structure
 
 ```text
 Firmware/
   ESP32CAM/ESP32CAM.ino
   STM32F103C8T6/STM32F103C8T6.ino
+Documentation/
+  System-Documentation.txt
 images/
   hardware/hardware-prototype.jpeg
   web-dashboard/image1.jpeg through image5.jpeg
-Documentation/
-  System-Documentation.txt
 README.md
 ```
 
-### Firmware
-
-- [STM32F103C8T6 source code](Firmware/STM32F103C8T6/STM32F103C8T6.ino)
-- [ESP32-CAM source code](Firmware/ESP32CAM/ESP32CAM.ino)
-
-### Documentation
-
-[Complete pin connections and component working](Documentation/System-Documentation.txt)
-
 ## Project Images
-
-### Main Monitoring Dashboard
-
-<p align="center">
-  <img src="images/web-dashboard/image2.jpeg" alt="Main monitoring dashboard with live camera stream and relay controls" width="100%">
-</p>
-
-### Dashboard Features
-
-| Live Sensor Graphs | System Event Log |
-| :---: | :---: |
-| <img src="images/web-dashboard/image3.jpeg" alt="Live sensor graphs" width="100%"> | <img src="images/web-dashboard/image1.jpeg" alt="System event log" width="100%"> |
-
-| System Settings | System Architecture |
-| :---: | :---: |
-| <img src="images/web-dashboard/image5.jpeg" alt="System settings" width="100%"> | <img src="images/web-dashboard/image4.jpeg" alt="System architecture information" width="100%"> |
 
 ### Hardware Prototype
 
@@ -133,9 +120,35 @@ README.md
   <img src="images/hardware/hardware-prototype.jpeg" alt="Industrial monitoring hardware prototype" width="45%">
 </p>
 
+### Web Dashboard
+
+### Main Monitoring Dashboard
+
+![Main Monitoring Dashboard](images/web-dashboard/image2.jpeg)
+
+### Live Sensor Graphs
+
+![Live Sensor Graphs](images/web-dashboard/image3.jpeg)
+
+### System Event Log
+
+![System Event Log](images/web-dashboard/image1.jpeg)
+
+### System Settings
+
+![System Settings](images/web-dashboard/image5.jpeg)
+
+### System Architecture
+
+![System Architecture](images/web-dashboard/image4.jpeg)
+
 [View all project images](images/)
 
-## Development Environment
+## Project Output Video
+
+https://github.com/user-attachments/assets/22aff1dd-0b9e-452b-852a-83b170d1637f
+
+## Development and Setup
 
 - Arduino IDE and STM32/ESP32 board support packages
 - ST-LINK V2
@@ -148,11 +161,3 @@ Replace Wi-Fi placeholders and change the default fallback AP password before de
 ## Project Scope
 
 This is an educational engineering prototype. It has not been certified for industrial fire protection or safety-critical deployment.
-
-
-## Project Output Video
-
-
-https://github.com/user-attachments/assets/22aff1dd-0b9e-452b-852a-83b170d1637f
-
-
