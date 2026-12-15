@@ -146,6 +146,8 @@ README.md
 
 ## Project Output Video
 
+### System Demonstration
+
 https://github.com/user-attachments/assets/22aff1dd-0b9e-452b-852a-83b170d1637f
 
 ## Development and Setup
