@@ -92,8 +92,9 @@ Current repository layout:
 Firmware/
   ESP32CAM/ESP32CAM.ino
   STM32F103C8T6/STM32F103C8T6.ino
-Images/
-  Image-01.jpeg through Image-06.jpeg
+images/
+  hardware/hardware-prototype.jpeg
+  web-dashboard/image1.jpeg through image5.jpeg
 Documentation/
   System-Documentation.txt
 README.md
@@ -113,26 +114,26 @@ README.md
 ### Main Monitoring Dashboard
 
 <p align="center">
-  <img src="Images/Image-02.jpeg" alt="Main monitoring dashboard with live camera stream and relay controls" width="100%">
+  <img src="images/web-dashboard/image2.jpeg" alt="Main monitoring dashboard with live camera stream and relay controls" width="100%">
 </p>
 
 ### Dashboard Features
 
 | Live Sensor Graphs | System Event Log |
 | :---: | :---: |
-| <img src="Images/Image-03.jpeg" alt="Live sensor graphs" width="100%"> | <img src="Images/Image-01.jpeg" alt="System event log" width="100%"> |
+| <img src="images/web-dashboard/image3.jpeg" alt="Live sensor graphs" width="100%"> | <img src="images/web-dashboard/image1.jpeg" alt="System event log" width="100%"> |
 
 | System Settings | System Architecture |
 | :---: | :---: |
-| <img src="Images/Image-05.jpeg" alt="System settings" width="100%"> | <img src="Images/Image-04.jpeg" alt="System architecture information" width="100%"> |
+| <img src="images/web-dashboard/image5.jpeg" alt="System settings" width="100%"> | <img src="images/web-dashboard/image4.jpeg" alt="System architecture information" width="100%"> |
 
 ### Hardware Prototype
 
 <p align="center">
-  <img src="Images/Image-06.jpeg" alt="Industrial monitoring hardware prototype" width="45%">
+  <img src="images/hardware/hardware-prototype.jpeg" alt="Industrial monitoring hardware prototype" width="45%">
 </p>
 
-[View all project images](Images/)
+[View all project images](images/)
 
 ## Development Environment
 
